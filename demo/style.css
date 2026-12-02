@@ -1,0 +1,68 @@
+/* Structural layout and accessible controls; visual identity lives in theme.css. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; color: var(--paper); background: transparent; border: 1px solid var(--line); padding: .7rem 1rem; border-radius: 3px; min-height: 44px; }
+button:hover { background: var(--panel); border-color: var(--acid); }
+button:disabled { opacity: .5; cursor: default; }
+a { color: var(--acid); }
+:focus-visible { outline: 3px solid var(--acid); outline-offset: 5px; }
+kbd { font: .75rem var(--font-mono); color: var(--muted); margin-left: .4rem; }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 3.5vw; }
+header { border-bottom: 1px solid var(--line); }
+.wordmark { font-size: 1.4rem; }
+.edition, .eyebrow { font: .75rem var(--font-mono); letter-spacing: .12em; color: var(--muted); }
+.edition { margin-left: auto; margin-right: 2rem; }
+main { flex: 1; display: grid; align-items: center; padding: 3vw 7vw; }
+article { width: 100%; max-width: 1600px; margin: auto; }
+.slide-heading { display: flex; align-items: center; gap: 1rem; }
+#ordinal { margin-left: auto; }
+.composition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); align-items: center; gap: 5vw; min-height: 52vh; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 6rem); margin: 2rem 0 1.5rem; overflow-wrap: anywhere; max-width: 18ch; }
+#body { color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.55rem); line-height: 1.65; white-space: pre-line; max-width: 56ch; overflow-wrap: anywhere; }
+.signal { height: 290px; width: 100%; position: relative; display: grid; place-items: center; }
+.signal-mark { position: absolute; bottom: -1.6rem; }
+#evidence { border-top: 1px solid var(--line); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font: .7rem/1.6 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.stale { color: var(--acid); }
+footer { border-top: 1px solid var(--line); }
+#status { font: .8rem/1.6 var(--font-mono); color: var(--muted); }
+nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+#progress { height: 3px; display: flex; gap: 3px; }
+#progress span { height: 100%; flex: 1; background: var(--line); }
+#progress span.past { background: var(--acid); }
+dialog { color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2rem; width: min(760px, 92vw); max-height: 85svh; overflow: auto; }
+dialog::backdrop { background: #000b; }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+h2 { font-size: 1.8rem; margin: 0; }
+label { display: block; color: var(--muted); margin-bottom: .7rem; }
+input { width: 100%; background: var(--ink); color: var(--paper); border: 1px solid var(--muted); padding: .8rem; border-radius: 3px; }
+#results { display: grid; gap: .5rem; }
+#results button { text-align: left; }
+#result-count { color: var(--muted); }
+#notes, dialog > p { line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.key-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; line-height: 1.5; }
+dd { margin: 0; color: var(--muted); }
+#extensions { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.5rem; font: .85rem/1.5 var(--font-mono); max-width: 30rem; }
+.skip { position: absolute; top: -100px; left: 1rem; background: var(--ink); padding: 1rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+#error { color: var(--acid); }
+@media (max-width: 760px) {
+  .edition { display: none; }
+  main { padding: 2rem 6vw; }
+  .composition { grid-template-columns: 1fr; gap: 0; min-height: 48vh; }
+  .signal { display: none; }
+  h1 { font-size: clamp(2.5rem, 10vw, 4.8rem); max-width: 20ch; }
+  footer { flex-wrap: wrap; padding: 1rem 6vw; }
+  #status { margin: 0; }
+  nav { width: 100%; }
+  nav button { flex: 1; padding: .65rem .5rem; }
+  nav kbd { display: none; }
+  .key-list { grid-template-columns: 1fr; gap: .4rem; }
+  .key-list dd { margin-bottom: .8rem; }
+}
+@media print {
+  header, footer, #progress, .signal { display: none; }
+  body { background: white; color: black; }
+  #body, #evidence, .eyebrow { color: black; }
+}

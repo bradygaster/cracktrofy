@@ -1,0 +1,12 @@
+{
+  "name": "cracktrofy",
+  "metadata": { "description": "Portable, source-backed presentations with no viewer dependencies." },
+  "owner": { "name": "Cracktrofy contributors" },
+  "plugins": [
+    {
+      "name": "cracktrofy",
+      "source": "./",
+      "description": "Source-backed offline presentations for your repository."
+    }
+  ]
+}

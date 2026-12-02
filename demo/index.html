@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Cracktrofy</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="data.js" defer></script>
+  <script src="runtime.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to slide</a>
+  <header>
+    <a class="wordmark" href="#opening" aria-label="Cracktrofy opening">cracktrofy<span aria-hidden="true">_</span></a>
+    <span class="edition" aria-hidden="true"></span>
+    <button id="search-open" aria-keyshortcuts="/" title="Search slides (/)">Search <kbd>/</kbd></button>
+  </header>
+  <main id="stage" tabindex="-1" aria-label="Presentation">
+    <p id="error" role="alert" hidden></p>
+    <article id="slide" aria-labelledby="slide-title">
+      <div class="slide-heading"><span id="label" class="eyebrow"></span><span id="ordinal" class="eyebrow"></span></div>
+      <div class="composition">
+        <div class="copy">
+          <h1 id="slide-title"></h1>
+          <p id="body"></p>
+          <dl id="extensions" aria-label="Tracked paths by extension"></dl>
+        </div>
+        <div class="signal" aria-hidden="true"><div class="orbit"></div><span class="signal-core">CF</span><span class="signal-mark">SOURCE / STORY</span></div>
+      </div>
+      <div id="evidence" aria-label="Slide evidence"></div>
+    </article>
+  </main>
+  <footer>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <nav aria-label="Presentation controls">
+      <button id="previous" title="Previous slide (Left)" aria-keyshortcuts="ArrowLeft">Previous</button>
+      <button id="notes-open" title="Speaker notes (N)" aria-keyshortcuts="n">Notes <kbd>N</kbd></button>
+      <button id="help-open" title="Keyboard help (?)" aria-keyshortcuts="?">Keys <kbd>?</kbd></button>
+      <button id="next" title="Next slide (Right)" aria-keyshortcuts="ArrowRight">Next <span aria-hidden="true">&rarr;</span></button>
+    </nav>
+  </footer>
+  <div id="progress" aria-hidden="true"></div>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-heading"><h2 id="search-title">Find a signal.</h2><button data-close>Close <kbd>Esc</kbd></button></div>
+    <label for="query">Search titles, slide text, notes and source paths</label>
+    <input id="query" type="search" autocomplete="off">
+    <p id="result-count" role="status"></p>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="notes-dialog" aria-labelledby="notes-title">
+    <div class="dialog-heading"><h2 id="notes-title">Speaker notes</h2><button data-close>Close <kbd>Esc</kbd></button></div>
+    <p id="notes"></p>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">At your fingertips.</h2><button data-close>Close <kbd>Esc</kbd></button></div>
+    <dl class="key-list">
+      <dt>Right / Page Down / Space</dt><dd>Next slide</dd>
+      <dt>Left / Page Up / Shift+Space</dt><dd>Previous slide</dd>
+      <dt>Home / End</dt><dd>First / last slide</dd>
+      <dt>/</dt><dd>Search and jump by title, text, notes, or source</dd>
+      <dt>N</dt><dd>Speaker notes</dd>
+      <dt>?</dt><dd>This keyboard guide</dd>
+      <dt>Esc</dt><dd>Close dialog</dd>
+      <dt>Tab / Shift+Tab / Enter</dt><dd>Focus controls / activate</dd>
+    </dl>
+    <p>Copy the address bar to share this slide's stable link. Browser Back and Forward retrace your route. Motion follows your system preference.</p>
+  </dialog>
+  <noscript>This offline presentation requires JavaScript. Source content is also available in deck.json and snapshot.json.</noscript>
+</body>
+</html>

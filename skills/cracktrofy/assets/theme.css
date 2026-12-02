@@ -1,0 +1,32 @@
+/* Provisional Signal Loom theme. Replace this file to explore another visual world. */
+:root {
+  color-scheme: dark;
+  --ink: #10191d;
+  --panel: #19262b;
+  --paper: #f3edda;
+  --muted: #b7c6c7;
+  --acid: #e4fa73;
+  --line: #506568;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, monospace;
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--paper);
+}
+.wordmark { font-weight: 850; letter-spacing: -.06em; text-decoration: none; color: var(--paper); }
+.wordmark span { color: var(--acid); }
+.edition::before { content: "SIGNAL LOOM / 01"; }
+h1 { font-family: var(--font-display); font-weight: 750; line-height: 1.03; letter-spacing: -.06em; text-wrap: balance; }
+h2 { font-family: var(--font-display); letter-spacing: -.04em; }
+.slide-heading::before { content: ""; height: 8px; width: 30px; background: var(--acid); }
+.signal { border: 1px solid var(--line); background: repeating-linear-gradient(0deg, transparent 0 29px, #b7c6c70c 29px 30px), repeating-linear-gradient(90deg, transparent 0 29px, #b7c6c70c 29px 30px); border-radius: 50% 50% 2px 2px; }
+.signal::before, .signal::after { content: ""; position: absolute; background: var(--acid); }
+.signal::before { height: 1px; width: 120%; transform: rotate(-35deg); }
+.signal::after { width: 9px; height: 9px; top: 16%; left: 16%; box-shadow: 120px 190px 0 var(--acid); }
+.signal-core { background: var(--ink); z-index: 1; color: var(--acid); font: 800 4.5rem var(--font-mono); letter-spacing: -.12em; padding: .4rem; }
+.orbit { position: absolute; border: 1px dashed var(--line); width: 84%; aspect-ratio: 1; border-radius: 50%; }
+.signal-mark { color: var(--muted); font: .65rem var(--font-mono); letter-spacing: .15em; }
+#next { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { article.enter { animation: arrive .25s ease-out; } }

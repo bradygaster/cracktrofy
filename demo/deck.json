@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "title": "Observatory / an illustrative transmission",
+  "sources": ["README.md", "design.md"],
+  "slides": [
+    {
+      "id": "opening",
+      "kind": "story",
+      "title": "Small signals. Clear decisions.",
+      "body": "Observatory / a fictional notebook for seeing what matters.\nAn illustrative repository, not a product claim.",
+      "notes": "This fictional fixture shows how a repository becomes a living presentation. No adoption, reliability or performance figures are claimed.",
+      "evidence": []
+    },
+    {
+      "id": "source-to-story",
+      "kind": "story",
+      "title": "Collect the facts. Curate the meaning.",
+      "body": "Selected documents become source slides. Your interpretation stays yours.\nRefresh the source without erasing the story.",
+      "notes": "Illustrative explanation of Cracktrofy's workflow. Deterministic collection and editorial work are separate. A source hash identifies bytes, not truth.",
+      "evidence": []
+    },
+    {
+      "id": "next",
+      "kind": "story",
+      "title": "The next chapter is a diff.",
+      "body": "Change the source. Refresh the deck. Review the evidence.\nKeep the signal. Lose the guesswork.",
+      "notes": "Use the shared Cracktrofy skill in Claude Code or GitHub Copilot, or invoke the dependency-free CLI directly. Nothing publishes automatically.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cracktrofy",
+  "version": "0.1.0",
+  "description": "Turn a repository into a source-backed, offline interactive presentation.",
+  "author": { "name": "Cracktrofy contributors" },
+  "repository": "https://github.com/bradygaster/cracktrofy",
+  "license": "MIT",
+  "keywords": ["presentation", "repository", "offline", "skills"]
+}

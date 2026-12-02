@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "collectorVersion": "0.1.0",
+  "sources": [
+    {
+      "path": "README.md",
+      "sha256": "3e322449805d7d367a85c42ca499de87067501ad81d56363dd83b2436fef49a7",
+      "bytes": 428,
+      "title": "Observatory",
+      "summary": "A fictional local-first notebook for small observations. This illustrative\nfixture demonstrates Cracktrofy; it is not a shipped product or measured case study.",
+      "id": "source-b335630551682c19"
+    },
+    {
+      "path": "design.md",
+      "sha256": "26733eab1818f28a8e69fe5f489fc1c4ef9d4454bce72f7158dbbbb11994700d",
+      "bytes": 291,
+      "title": "Files first. Decisions second.",
+      "summary": "The illustrative design separates collected observations from human conclusions.\nOriginal notes remain intact; a reviewer decides what the signals mean.",
+      "id": "source-be587c6fc5d417e1"
+    }
+  ],
+  "inventory": {
+    "method": "git ls-files --cached; excludes presentation output; includes indexed paths even if deleted in worktree",
+    "trackedFiles": 2,
+    "pathsSha256": "6fc08241eaf5578a0125d7e04be4dce9d5ba949008f234ff2834017b85b442cf",
+    "extensions": [
+      {
+        "extension": ".md",
+        "count": 2
+      }
+    ]
+  }
+}
