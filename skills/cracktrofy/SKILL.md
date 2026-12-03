@@ -56,10 +56,12 @@ if an external link must keep working. `check` exits nonzero for stale output.
 
 ## Design and delivery
 
-Begin with the supplied design theme as a starting point, not a final design
-decision. Tokens, fonts, artwork and motion live in `assets/theme.css`, separate
-from structural `style.css` and theme-independent `runtime.js`. Respect the
-user's chosen visual world; do not impose a palette or font from this skill.
+Two themes ship: `tape` (Tape Inlay, default) and `copper` (Copper & Scroller).
+Set `deck.json` `config.theme` to choose; viewers may override with `?theme=`.
+Optional `logotype` (deck), `band` and `credits` (slide) fields drive the
+logotype, band rail and scroller; keep them factual. Theme CSS and effect hooks
+live in `assets/themes/`, separate from structural `style.css` and
+theme-independent `runtime.js`. Do not add new palettes or fonts unprompted.
 Use original or explicitly licensed assets, not GitHub logos, mascots or upstream
 recordings. No autoplay or telemetry. Keep visible focus, text contrast at least
 4.5:1, and respect reduced motion. Optional design skills may help authoring but

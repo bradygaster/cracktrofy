@@ -1,0 +1,168 @@
+/* Copper & Scroller: an Amiga-era demo-scene intro. Original Cracktrofy theme; see DESIGN.md. */
+html[data-theme="copper"] {
+  --void: #000000;
+  --white: #f5f5f5;
+  --steel: #9fb0d0;
+  --orange: #ff6a00;
+  --yellow: #ffd23f;
+  --blue: #3a86ff;
+  --panel: #0b0f1c;
+  background: var(--void);
+  color: var(--white);
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  accent-color: var(--yellow);
+  caret-color: var(--yellow);
+  scrollbar-color: var(--steel) var(--void);
+}
+html[data-theme="copper"] ::selection { background: var(--yellow); color: var(--void); }
+html[data-theme="copper"] body { background: var(--void); }
+html[data-theme="copper"] :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+html[data-theme="copper"] #fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* CRT scanlines, at most 4% darkening. */
+html[data-theme="copper"] #fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 0 0 / .04) 2px 4px);
+  z-index: 2;
+}
+html[data-theme="copper"] .frame { display: block; }
+html[data-theme="copper"] .deck { padding: 1.4rem 2.4rem 0; min-height: 100svh; }
+
+html[data-theme="copper"] header { min-height: 48px; }
+html[data-theme="copper"] .wordmark {
+  font-family: 'Silkscreen', monospace;
+  font-size: 1.1rem;
+  color: var(--steel);
+  text-decoration: none;
+}
+html[data-theme="copper"] #counter {
+  margin-left: auto;
+  font-family: 'VT323', monospace;
+  font-size: 2rem;
+  color: var(--steel);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="copper"] button {
+  padding: .5rem 1rem;
+  border: 2px solid #33405e;
+  border-radius: 0;
+  background: var(--void);
+  color: var(--white);
+  font-weight: 700;
+}
+html[data-theme="copper"] button:hover { border-color: var(--blue); }
+html[data-theme="copper"] #next { border-color: var(--blue); color: var(--white); }
+html[data-theme="copper"] #next:hover { background: #10224a; }
+html[data-theme="copper"] kbd { font-family: 'VT323', monospace; font-size: 1.15em; color: var(--steel); }
+
+html[data-theme="copper"] main { padding-bottom: 6.5rem; }
+html[data-theme="copper"] #slide {
+  max-width: 1400px;
+  justify-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  padding: 1rem 0;
+}
+html[data-theme="copper"] .copy, html[data-theme="copper"] #billing { position: relative; z-index: 1; }
+html[data-theme="copper"] .copy { display: grid; gap: 1.3rem; justify-items: center; max-width: 70ch; }
+html[data-theme="copper"] h1 {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 4.2rem);
+  line-height: 1.12;
+  color: var(--white);
+}
+html[data-theme="copper"] #body { font-size: clamp(1.15rem, 1.45vw, 1.6rem); line-height: 1.55; max-width: 64ch; color: var(--white); }
+html[data-theme="copper"] #extensions { gap: .1rem 3rem; font-family: 'VT323', monospace; font-size: 1.7rem; text-align: left; }
+html[data-theme="copper"] #extensions dt { color: var(--steel); }
+html[data-theme="copper"] #extensions dd { text-align: right; color: var(--yellow); }
+html[data-theme="copper"] #billing { display: grid; gap: .5rem; justify-items: center; }
+html[data-theme="copper"] #facts { justify-content: center; font-family: 'VT323', monospace; font-size: 1.85rem; color: var(--steel); }
+html[data-theme="copper"] #facts .credits { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-theme="copper"] #evidence { justify-content: center; font-size: .95rem; color: var(--steel); }
+html[data-theme="copper"] #evidence .stale { color: var(--void); background: var(--yellow); padding: 0 .4em; }
+html[data-theme="copper"] #error { color: var(--void); background: var(--yellow); padding: .6rem 1rem; }
+
+/* Opening: copper bars behind a dithered pixel logotype. */
+html[data-theme="copper"] #slide[data-opening] { grid-template-areas: "logo" "copy" "billing"; }
+html[data-theme="copper"] #logo { grid-area: logo; position: relative; z-index: 1; padding: 2.5rem 0 1.5rem; line-height: 0; }
+html[data-theme="copper"] #logo canvas {
+  width: min(1100px, 84vw);
+  height: auto;
+  image-rendering: pixelated;
+  transform: rotate(-4deg);
+  transform-origin: 50% 0;
+}
+html[data-theme="copper"] #logo canvas { animation: copper-swing 5.5s ease-in-out infinite alternate; }
+@keyframes copper-swing { from { transform: rotate(-5deg); } to { transform: rotate(-2deg); } }
+html[data-theme="copper"] #art { display: none; }
+html[data-theme="copper"] #slide[data-opening] #art {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  height: 270px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+html[data-theme="copper"] #art canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+html[data-theme="copper"] #slide[data-opening] .copy { grid-area: copy; }
+html[data-theme="copper"] #slide[data-opening] #billing { grid-area: billing; }
+html[data-theme="copper"] #slide[data-opening] h1 { font-size: clamp(1.8rem, 3vw, 3.4rem); }
+html[data-theme="copper"] #slide[data-opening] #body { color: var(--steel); }
+
+/* Horizontal band rail, sitting under the text. */
+html[data-theme="copper"] #rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12.2rem;
+  z-index: 2;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .3rem 1.4rem;
+  padding: 0 2rem;
+}
+html[data-theme="copper"] #rail .band {
+  align-items: center;
+  gap: .6rem;
+  padding: .3rem .4rem;
+  border: 0;
+  background: transparent;
+  color: var(--steel);
+  font-family: 'Silkscreen', monospace;
+  font-size: 1.15rem;
+}
+html[data-theme="copper"] #rail .band-number { display: none; }
+html[data-theme="copper"] #rail .band::before { content: ""; width: 8px; height: 8px; background: currentColor; }
+html[data-theme="copper"] #rail .band[aria-current] { color: var(--yellow); }
+html[data-theme="copper"] #rail .band[aria-current]::before { width: 18px; height: 18px; border-radius: 50%; }
+html[data-theme="copper"] #rail .band:hover { color: var(--white); }
+
+html[data-theme="copper"] #scroller { position: relative; height: 112px; margin: 0 -2.4rem; }
+html[data-theme="copper"] #scroller canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html[data-theme="copper"] footer { padding: .5rem 0 1rem; }
+
+html[data-theme="copper"] dialog { border: 2px solid var(--blue); border-radius: 0; background: var(--panel); color: var(--white); padding: 2rem; }
+html[data-theme="copper"] dialog::backdrop { background: rgb(0 0 0 / .82); }
+html[data-theme="copper"] h2 { font-family: 'Silkscreen', monospace; font-size: 1.7rem; color: var(--yellow); }
+html[data-theme="copper"] input { padding: .8rem 1rem; border: 2px solid var(--steel); border-radius: 0; background: var(--void); }
+html[data-theme="copper"] #results button { width: 100%; }
+html[data-theme="copper"] .key-list dt { font-family: 'VT323', monospace; font-size: 1.35rem; color: var(--yellow); }
+html[data-theme="copper"] .skip { background: var(--yellow); color: var(--void); font-weight: 700; }
+html[data-theme="copper"] code { font-family: 'VT323', monospace; font-size: 1.2em; color: var(--yellow); }
+
+@media (max-width: 760px) {
+  html[data-theme="copper"] .deck { padding: 1rem 1rem 0; }
+  html[data-theme="copper"] main { padding-bottom: 0; }
+  html[data-theme="copper"] #scroller { height: 72px; margin: 0 -1rem; }
+  html[data-theme="copper"] .wordmark { font-size: .9rem; }
+  html[data-theme="copper"] #slide[data-opening] #art { height: 180px; }
+  html[data-theme="copper"] #logo { padding: 1.2rem 0 .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="copper"] #fx::after { display: none; }
+  html[data-theme="copper"] #logo canvas { animation: none !important; }
+}

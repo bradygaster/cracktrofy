@@ -3,10 +3,10 @@
 **Your repository, on stage.** Turn source documents and a curated story into a
 living, interactive presentation. Inspired by the cracktro presentation in
 [github/gh-aw](https://github.com/github/gh-aw), rebuilt as an independent plugin
-with an original, swappable starting theme: **Signal Loom** (provisional; final
-visual direction is still under review).
+with two original themes: **Tape Inlay** (default, a cassette J-card) and
+**Copper & Scroller** (a demoscene intro with raster bars and a sine scroller).
 
-No build, npm packages, hosted service, telemetry, external fonts, or model
+No build, npm packages, hosted service, telemetry, network fonts, or model
 lock-in. Generate with Node.js 22+ and Git; present offline in a modern browser.
 Works with Claude Code and GitHub Copilot CLI through one shared skill.
 
@@ -18,6 +18,7 @@ Every slide has a stable `#id` URL. Browser Back/Forward works; dialogs retain
 keyboard focus; motion follows the system's reduced-motion preference.
 The checked-in demo is generated from `examples/observatory/`, an explicitly
 illustrative, local repository fixture, not invented product metrics.
+Append `?theme=copper` (or `?theme=tape`) to the URL to switch themes.
 
 ## Install
 
@@ -70,7 +71,7 @@ non-UTF-8 files, binary files and sources larger than 128 KiB are rejected.
 | --- | --- |
 | `deck.json` | Yours: title, selected source paths, curated slides, notes, citations |
 | `snapshot.json` | Generated: excerpts, source hashes and indexed-path inventory |
-| `data.js`, `index.html`, `runtime.js`, `style.css`, `theme.css` | Generated offline viewer; refresh replaces them |
+| `data.js`, `index.html`, `boot.js`, `runtime.js`, `style.css`, `themes/`, `fonts/` | Generated offline viewer; refresh replaces them |
 | `LICENSE`, `NOTICE` | Template licensing, asset policy and pinned upstream attribution |
 
 Generation reads README.md, optional package.json **metadata only** (never its
@@ -109,13 +110,18 @@ copilot --plugin-dir . skill list --json
 
 See [browser checks](docs/verification.md) for reproducible offline,
 accessibility and dual-host verification. There are no dependencies to restore.
-Impeccable was requested for development but unavailable in the authoring
-runtime; it is not claimed as executed or required by this plugin.
-Design tokens, fonts, artwork and motion are isolated in
-`skills/cracktrofy/assets/theme.css`; the runtime and skill do not prescribe a
-visual world. Replace that theme at the plugin source and refresh to explore
-another direction. Structural/responsive rules remain in `style.css`.
+## Themes
 
-MIT for the code and original CSS artwork. No GitHub logos, mascots, third-party
-icons, font binaries or recordings are bundled. See [asset provenance](docs/assets.md)
+Set `"config": { "theme": "copper" }` in `deck.json` (default `tape`) and refresh,
+or override per view with `?theme=`. Each theme lives in
+`skills/cracktrofy/assets/themes/<name>.css` plus an optional `<name>.js` hook
+for its SVG or canvas effects; structural rules stay in `style.css`. Optional
+`logotype`, per-slide `band` and `credits` fields feed the logotype, the band
+rail and the Copper scroller. The design spec is [`DESIGN.md`](DESIGN.md), with
+reference comps in `.impeccable/mocks/decision/`. The impeccable skill was used
+during development only; consumers do not need it.
+
+MIT for the code and original artwork. Fonts are self-hosted, unmodified SIL OFL
+1.1 files with their licences. No GitHub logos, Octicons, mascots or recordings
+are bundled. See [asset provenance](docs/assets.md)
 and [LICENSE](LICENSE). Consumer content retains its existing ownership.

@@ -89,7 +89,16 @@ try {
   await waitFor(`location.hash === '#source-b335630551682c19'`);
   await cdp('Page.reload');
   await waitFor(`document.querySelector('#slide-title')?.textContent === 'Observatory'`);
-  console.log('Offline Chrome passed: genuine file://, network disabled, source deep link, real keyboard navigation, notes, search, hash reload.');
+  for (const [theme, family] of [['tape', 'Archivo Black'], ['copper', 'VT323']]) {
+    const themed = new URL(url);
+    themed.search = `?theme=${theme}`;
+    themed.hash = 'opening';
+    await cdp('Page.navigate', { url: themed.href });
+    await waitFor(`document.documentElement.dataset.theme === '${theme}' && document.querySelector('#slide-title')?.textContent.length > 0`);
+    await evaluate('document.fonts.ready.then(() => true)');
+    await waitFor(`document.fonts.check('16px "${family}"')`);
+  }
+  console.log('Offline Chrome passed: genuine file://, network disabled, source deep link, real keyboard navigation, notes, search, hash reload, both themes with self-hosted fonts.');
 } finally {
   for (const request of pending.values()) clearTimeout(request.timer);
   socket?.close();

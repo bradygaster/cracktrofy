@@ -64,11 +64,17 @@ The script throws on failures and checks:
 - Computed motion styles under reduced-motion and normal-motion preferences.
 - 390px mobile layout, no horizontal overflow and >=44px footer targets.
 - Literal hostile source text and no external viewer network requests.
+- Per theme (`?theme=tape`, `?theme=copper`): self-hosted fonts loaded, opening
+  fits 1920x1080 without scrolling, band rail with `aria-current`, band click
+  navigation, reduced motion and the 390px mobile layout.
+
+The offline smoke also loads both themes over `file://` with networking disabled
+and confirms their self-hosted fonts load.
 
 Observed 2026-12-02: all of the above passed in Chromium through Playwright.
 The test found and drove fixes for skip-link hashes and explicit modal Tab
 wrapping. Text contrast tests check actual foreground/background token pairs at
->=4.5:1 on both ink and panel surfaces, including the primary button.
+>=4.5:1 for both themes (>=7:1 for body text), including the primary button.
 No claim of a full WCAG audit, screen-reader certification, or exhaustive browser
 coverage is made. Safari and Firefox real-browser runs remain unverified.
 
@@ -86,11 +92,14 @@ checks and core fixture tests do not substitute for that missing observation.
 
 ## Scope and design status
 
-The current Signal Loom theme is a provisional original starting point, not the
-final art direction. Theme tokens/fonts/treatments live in one swappable
-`assets/theme.css`; the chosen impeccable design can replace it without changing
-collection or navigation. Impeccable skill invocation returned "not found" in the
-authoring runtime, so no successful skill execution is claimed.
+Tape Inlay (default) and Copper & Scroller implement the design chosen through
+the impeccable decision page (`DESIGN.md`, `.impeccable/`). Each was rendered at
+1920x1080 for the opening and a content slide and compared against its comp.
+Theme CSS and effect hooks live in `assets/themes/`; collection and navigation
+do not depend on the theme. Safari and Firefox rendering is not yet verified.
+Refresh removes the retired `theme.css` from outputs made by the earlier
+template only when it is byte-identical to that template (`check` reports it as
+stale until then). An edited copy is left in place for the user to resolve.
 
 No packages were installed, release published, implementation pushed, workflow
 enabled, source template modified, or consumer presentation published.

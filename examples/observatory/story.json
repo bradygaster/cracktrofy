@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
   "title": "Observatory / an illustrative transmission",
-  "sources": ["README.md", "design.md"],
+  "logotype": "observatory",
+  "config": {
+    "theme": "tape"
+  },
+  "sources": [
+    "README.md",
+    "design.md"
+  ],
   "slides": [
     {
       "id": "opening",
@@ -9,7 +16,8 @@
       "title": "Small signals. Clear decisions.",
       "body": "Observatory / a fictional notebook for seeing what matters.\nAn illustrative repository, not a product claim.",
       "notes": "This fictional fixture shows how a repository becomes a living presentation. No adoption, reliability or performance figures are claimed.",
-      "evidence": []
+      "evidence": [],
+      "credits": "an illustrative transmission from a fictional notebook / refresh it as the repository grows"
     },
     {
       "id": "source-to-story",
@@ -17,7 +25,8 @@
       "title": "Collect the facts. Curate the meaning.",
       "body": "Selected documents become source slides. Your interpretation stays yours.\nRefresh the source without erasing the story.",
       "notes": "Illustrative explanation of Cracktrofy's workflow. Deterministic collection and editorial work are separate. A source hash identifies bytes, not truth.",
-      "evidence": []
+      "evidence": [],
+      "band": "How it works"
     },
     {
       "id": "next",
@@ -25,7 +34,9 @@
       "title": "The next chapter is a diff.",
       "body": "Change the source. Refresh the deck. Review the evidence.\nKeep the signal. Lose the guesswork.",
       "notes": "Use the shared Cracktrofy skill in Claude Code or GitHub Copilot, or invoke the dependency-free CLI directly. Nothing publishes automatically.",
-      "evidence": []
+      "evidence": [],
+      "band": "Next",
+      "credits": "change the source / refresh the deck / review the evidence"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
@@ -34,7 +34,10 @@ function data(repo) {
 }
 const digest = value => createHash('sha256').update(value).digest('hex');
 function bytes(repo) {
-  return readdirSync(join(repo, 'cracktro')).map(file => [file, digest(read(repo, file))]);
+  const root = join(repo, 'cracktro');
+  return readdirSync(root, { recursive: true }).map(String).sort()
+    .filter(file => !statSync(join(root, file)).isDirectory())
+    .map(file => [file, digest(readFileSync(join(root, file)))]);
 }
 
 test('generation is offline and refresh is byte-identical, including curated input', t => {
@@ -52,6 +55,17 @@ test('generation is offline and refresh is byte-identical, including curated inp
   assert.equal(snapshot.sources[1].summary, 'Declared version: 1.0.0');
   assert.equal(read(repo, 'snapshot.json').includes('postinstall'), false);
   assert.match(read(repo, 'NOTICE'), /Copyright GitHub, Inc\./);
+  assert.equal(data(repo).config.theme, 'tape');
+  const retired = readFileSync('tests/fixtures/retired-theme.css');
+  writeFileSync(join(repo, 'cracktro/theme.css'), retired);
+  assert.equal(run(repo, 'check').status, 1);
+  ok(run(repo, 'refresh'));
+  assert.equal(existsSync(join(repo, 'cracktro/theme.css')), false);
+  writeFileSync(join(repo, 'cracktro/theme.css'), Buffer.concat([retired, Buffer.from('/* edited */\n')]));
+  ok(run(repo, 'refresh'));
+  ok(run(repo, 'check'));
+  assert.equal(existsSync(join(repo, 'cracktro/theme.css')), true);
+  assert.ok(existsSync(join(repo, 'cracktro/themes/copper.js')) && existsSync(join(repo, 'cracktro/fonts/vt323.OFL.txt')));
   assert.doesNotMatch(read(repo, 'data.js'), /DO NOT RUN/);
 });
 
@@ -129,7 +143,9 @@ test('rejects invalid schemas, duplicate IDs, missing/binary/large sources befor
     deck => { deck.slides[0].id = 'repository-inventory'; },
     deck => { deck.sources.push('missing.md'); },
     deck => { deck.sources.push('cracktro/snapshot.json'); },
-    deck => { deck.slides[0].body = 42; }
+    deck => { deck.slides[0].body = 42; },
+    deck => { deck.config = { theme: 'signal-loom' }; },
+    deck => { deck.config = { theme: 'tape', palette: 'x' }; }
   ]) {
     const deck = structuredClone(valid);
     change(deck);
@@ -168,9 +184,7 @@ test('manifest metadata matches while keeping host-specific schemas separate', (
   assert.match(readFileSync('skills/cracktrofy/SKILL.md', 'utf8'), /^---\nname: cracktrofy\n/);
 });
 
-test('all foreground tokens meet WCAG AA text contrast on their actual flat backgrounds', () => {
-  const css = readFileSync('skills/cracktrofy/assets/theme.css', 'utf8');
-  const tokens = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[a-f0-9]{6});/g)].map(([, name, value]) => [name, value]));
+test('all theme foreground tokens meet WCAG text contrast on their actual flat backgrounds', () => {
   const luminance = hex => {
     const [r, g, b] = hex.slice(1).match(/../g).map(value => {
       const channel = parseInt(value, 16) / 255;
@@ -178,8 +192,36 @@ test('all foreground tokens meet WCAG AA text contrast on their actual flat back
     });
     return .2126 * r + .7152 * g + .0722 * b;
   };
-  for (const [foreground, background] of [['paper', 'ink'], ['muted', 'ink'], ['acid', 'ink'], ['paper', 'panel'], ['muted', 'panel'], ['acid', 'panel'], ['ink', 'acid']]) {
-    const pair = [luminance(tokens[foreground]), luminance(tokens[background])].sort((a, b) => b - a);
-    assert.ok((pair[0] + .05) / (pair[1] + .05) >= 4.5, `${foreground} on ${background}`);
+  const pairs = {
+    tape: [['cream', 'ground', 7], ['cream-dim', 'ground', 4.5], ['yellow', 'ground', 4.5], ['card-ink', 'card', 7], ['card-ink', 'yellow', 4.5], ['cream', 'dialog', 7]],
+    copper: [['white', 'void', 7], ['steel', 'void', 4.5], ['yellow', 'void', 4.5], ['white', 'panel', 7], ['steel', 'panel', 4.5], ['yellow', 'panel', 4.5], ['void', 'yellow', 4.5]]
+  };
+  for (const [theme, list] of Object.entries(pairs)) {
+    const css = readFileSync(`skills/cracktrofy/assets/themes/${theme}.css`, 'utf8');
+    const tokens = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[a-f0-9]{6});/g)].map(([, name, value]) => [name, value]));
+    for (const [foreground, background, minimum] of list) {
+      const pair = [luminance(tokens[foreground]), luminance(tokens[background])].sort((a, b) => b - a);
+      assert.ok((pair[0] + .05) / (pair[1] + .05) >= minimum, `${theme}: ${foreground} on ${background}`);
+    }
   }
+});
+
+test('bundled fonts carry OFL licences and no brand assets ship', () => {
+  const assets = 'skills/cracktrofy/assets';
+  const fonts = readdirSync(`${assets}/fonts`);
+  for (const family of ['archivo-black', 'atkinson-hyperlegible', 'jetbrains-mono', 'silkscreen', 'vt323']) {
+    assert.ok(fonts.some(name => name.startsWith(family) && name.endsWith('.woff2')), family);
+    assert.match(readFileSync(`${assets}/fonts/${family}.OFL.txt`, 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
+  }
+  const all = readdirSync(assets, { recursive: true }).map(String);
+  assert.equal(all.some(name => /octicon|octocat|mona|ducky|github-?logo|\.(mp3|ogg|wav|m4a)$/i.test(name)), false);
+});
+
+test('runs when invoked through a symlinked script path', t => {
+  const repo = fixture(t);
+  const link = join(repo, 'linked-cli.mjs');
+  symlinkSync(cli, link);
+  const result = spawnSync(process.execPath, [link, 'init', '--repo', repo], { encoding: 'utf8' });
+  ok(result);
+  assert.match(result.stdout, /init: \d+ generated files changed/);
 });

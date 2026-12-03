@@ -34,10 +34,25 @@ Authoritative references reviewed 2026-12-02:
 | Agent generation | Real installed skill generated fixture `cracktro/` | Blocked before execution: existing login expired and could not renew |
 | Agent refresh + check | Real installed skill ran refresh (no changes), then check passed | **Not verified**; no simulation substituted |
 
-The Copilot host exercise used the implementation before the final theme-file
-split and keyboard-focus refinements. Its generated output was checked with the
-exact installed tool; current-source core/browser checks cover those subsequent
-changes. This is not a claim that a real agent ran every final-byte revision.
+### Copilot re-test on the two-theme release
+
+Copilot CLI 1.0.118, isolated `COPILOT_HOME`, `copilot plugin install` from a
+`git archive` bundle of the committed tree (installed script byte-identical to
+the source). Target: a remote-less scratch clone of `octodemo/zava-core-web`
+(the Zava Social templates were not reachable), never pushed.
+
+| Step | How it ran | Result |
+| --- | --- | --- |
+| Install + discovery | Real CLI | One skill installed; `skill list --json` reported it enabled |
+| Generate | Real `copilot -p` prompt using the skill | Agent ran init then check; output only under `cracktro/` |
+| Refresh + check | Real `copilot -p` after a README edit, with the retired template `theme.css` planted | Slide IDs unchanged; agent re-reviewed README evidence hashes; refresh removed the retired file; check passed |
+| Repeat refresh | Installed script directly | `0 generated files changed` |
+| Both themes | Playwright on the served output, default and `?theme=copper` | Each theme's fonts loaded, 1920×1080 fit, no errors besides the static server's favicon 404 |
+
+The first agent run exposed a bug: invoked through a symlinked path (`/tmp` →
+`/private/tmp` on macOS) the script exited silently. The entry-point check now
+compares real paths, with a regression test. A planted hand-edited `theme.css`
+is preserved; refresh only removes byte-identical copies of the retired file.
 
 Claude's optional public-directory profile warns that a listing icon is absent.
 That is not a plugin manifest failure or an installation blocker. No directory

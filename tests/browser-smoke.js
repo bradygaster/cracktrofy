@@ -100,6 +100,39 @@ async (page) => {
     check(await page.locator('#slide-title img').count() === 0, 'No executable source HTML');
     check(requests.every(url => new URL(url).origin === origin), 'No external viewer requests');
     report.push('Text-only hostile source and no external network requests');
+
+    const fonts = { tape: ['Archivo Black', 'JetBrains Mono', 'Atkinson Hyperlegible'], copper: ['Silkscreen', 'VT323', 'Atkinson Hyperlegible'] };
+    for (const theme of ['tape', 'copper']) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await page.goto(`${origin}/?theme=${theme}#opening`);
+      await page.reload();
+      await page.waitForSelector('#slide-title');
+      await page.evaluate(() => document.fonts.ready);
+      check(await page.evaluate(() => document.documentElement.dataset.theme) === theme, `${theme}: ?theme= override`);
+      for (const family of fonts[theme]) {
+        check(await page.evaluate(name => document.fonts.check(`16px "${name}"`), family), `${theme}: ${family} loaded`);
+      }
+      check(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth),
+        `${theme}: opening fits 1920x1080`);
+      const bands = page.locator('#rail button.band');
+      check(await bands.count() === 5, `${theme}: five band buttons`);
+      check(await bands.first().getAttribute('aria-current') === 'step', `${theme}: active band marked`);
+      await bands.last().click();
+      await page.waitForFunction(() => location.hash === '#next');
+      check(await bands.last().getAttribute('aria-current') === 'step', `${theme}: band click navigates`);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.keyboard.press('Home');
+      await page.waitForFunction(() => location.hash === '#opening');
+      check(await page.locator('#slide').evaluate(el => getComputedStyle(el).animationName) === 'none', `${theme}: reduced motion`);
+      await page.setViewportSize({ width: 390, height: 844 });
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${theme}: no mobile overflow`);
+      const sizes = await page.locator('footer button').evaluateAll(elements => elements.filter(el => el.offsetParent).map(el => el.getBoundingClientRect().height));
+      check(sizes.length > 0 && sizes.every(height => height >= 44), `${theme}: mobile touch targets`);
+    }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(requests.every(url => new URL(url).origin === origin), 'No external theme requests');
+    report.push('Both themes: ?theme= override, self-hosted fonts, 1920x1080 fit, band rail, reduced motion, 390px mobile');
     await page.reload();
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${origin}/#opening`);

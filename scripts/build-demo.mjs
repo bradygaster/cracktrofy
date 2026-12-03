@@ -14,6 +14,7 @@ try {
   cpSync(resolve('examples/observatory/story.json'), join(fixture, 'cracktro/deck.json'));
   main(['refresh', '--repo', fixture]);
   main(['check', '--repo', fixture]);
+  rmSync(resolve('demo'), { recursive: true, force: true });
   cpSync(join(fixture, 'cracktro'), resolve('demo'), { recursive: true });
 } finally {
   rmSync(fixture, { recursive: true, force: true });

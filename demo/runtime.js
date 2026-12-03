@@ -1,4 +1,4 @@
-/* Original Cracktrofy runtime. See NOTICE for upstream design inspiration. */
+/* Original Cracktrofy runtime. Theme-independent; visual effects live in themes/<name>.js hooks. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -10,29 +10,79 @@
     for (const button of document.querySelectorAll('button')) button.disabled = true;
     return;
   }
+  const theme = document.documentElement.dataset.theme;
+  const hook = (window.CracktrofyThemes || {})[theme] || {};
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.title = `${data.title} | Cracktrofy`;
   const slides = data.slides;
+  const bands = [];
+  for (const [index, slide] of slides.entries()) {
+    const name = slide.band || 'Story';
+    if (!bands.some(band => band.name === name)) bands.push({ name, first: index });
+  }
+  const bandOf = slide => bands.findIndex(band => band.name === (slide.band || 'Story'));
   document.querySelector('.wordmark').href = `#${slides[0].id}`;
   document.querySelector('.skip').addEventListener('click', event => {
     event.preventDefault();
     $('stage').focus();
   });
+  for (const [index, band] of bands.entries()) {
+    const button = document.createElement('button');
+    button.className = 'band';
+    button.innerHTML = '<span class="band-number"></span><span class="band-name"></span>';
+    button.querySelector('.band-number').textContent = String(index + 1).padStart(2, '0');
+    button.querySelector('.band-name').textContent = band.name;
+    button.setAttribute('aria-label', `Band ${index + 1}: ${band.name}`);
+    button.addEventListener('click', () => show(band.first));
+    $('rail').append(button);
+  }
   const dialogs = [...document.querySelectorAll('dialog')];
   let current = 0;
+  let currentBand = -1;
+  let bandTimer;
   let opener;
-  for (const _ of slides) $('progress').append(document.createElement('span'));
+  const creditsFor = slide => slide.credits ||
+    (slide.evidence || []).map(entry => `source ${entry.path}`).join(' / ') ||
+    `${slide.band} / ${slide.title}`;
+  hook.mount?.({ data, slides, bands, reducedMotion });
   function show(index, updateHash = true) {
     current = Math.max(0, Math.min(slides.length - 1, index));
     const slide = slides[current];
+    const band = bandOf(slide);
+    const opening = current === 0;
+    const bandStart = !opening && bands[band].first === current;
+    const article = $('slide');
+    article.dataset.kind = slide.kind;
+    article.toggleAttribute('data-opening', opening);
+    article.toggleAttribute('data-band-start', bandStart);
+    $('logo').hidden = !opening;
+    $('logo').setAttribute('role', 'img');
+    $('logo').setAttribute('aria-label', data.logotype || data.title);
     $('slide-title').textContent = slide.title;
     $('body').textContent = slide.body;
-    $('label').textContent = slide.label;
-    $('ordinal').textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    $('counter').textContent = String(current).padStart(3, '0');
     $('notes').textContent = slide.notes || 'No speaker notes for this slide.';
     $('status').textContent = `${current + 1} / ${slides.length} - ${slide.title}`;
     // Keep boundary controls focusable, so advancing never drops keyboard focus.
     $('previous').setAttribute('aria-disabled', String(current === 0));
     $('next').setAttribute('aria-disabled', String(current === slides.length - 1));
+    const facts = data.facts;
+    $('facts').replaceChildren();
+    const factLine = opening && facts
+      ? [`${facts.sources} ${facts.sources === 1 ? 'source' : 'sources'}`, `${facts.slides} slides`,
+        `${facts.trackedFiles} tracked paths`, `from ${facts.method}`]
+      : [slide.label, slide.band, `${current + 1} of ${slides.length}`];
+    for (const part of factLine) {
+      const span = document.createElement('span');
+      span.textContent = part;
+      $('facts').append(span);
+    }
+    if (slide.credits) {
+      const span = document.createElement('span');
+      span.className = 'credits';
+      span.textContent = slide.credits;
+      $('facts').append(span);
+    }
     $('evidence').replaceChildren();
     const evidence = slide.evidence || [];
     if (!evidence.length) {
@@ -52,10 +102,23 @@
       value.textContent = String(entry.count);
       $('extensions').append(term, value);
     }
-    [...$('progress').children].forEach((el, i) => el.classList.toggle('past', i <= current));
-    $('slide').classList.remove('enter');
-    void $('slide').offsetWidth;
-    $('slide').classList.add('enter');
+    [...$('rail').children].forEach((button, i) => {
+      if (i === band) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    if (band !== currentBand) {
+      if (currentBand !== -1) {
+        document.documentElement.classList.add('band-change');
+        clearTimeout(bandTimer);
+        bandTimer = setTimeout(() => document.documentElement.classList.remove('band-change'), 400);
+      }
+      currentBand = band;
+    }
+    article.classList.remove('enter');
+    void article.offsetWidth;
+    article.classList.add('enter');
+    hook.show?.({ data, slide, index: current, slides, bands, band, opening, bandStart,
+      credits: creditsFor(slide), logo: $('logo'), art: $('art'), fx: $('fx'), scroller: $('scroller'), reducedMotion });
     if (updateHash && location.hash !== `#${slide.id}`) location.hash = slide.id;
   }
   function followHash() {
@@ -82,13 +145,13 @@
   function search() {
     const query = $('query').value.trim().toLocaleLowerCase();
     const matches = slides.filter(slide =>
-      [slide.title, slide.body, slide.notes, ...(slide.evidence || []).map(entry => entry.path)]
+      [slide.title, slide.body, slide.notes, slide.band, ...(slide.evidence || []).map(entry => entry.path)]
         .join(' ').toLocaleLowerCase().includes(query));
     $('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'slide' : 'slides'}`;
     $('results').replaceChildren();
     for (const slide of matches) {
       const button = document.createElement('button');
-      button.textContent = `${slide.title} / ${slide.label}`;
+      button.textContent = `${slide.title} / ${slide.band}`;
       button.addEventListener('click', () => {
         $('search-dialog').close();
         show(slides.indexOf(slide));

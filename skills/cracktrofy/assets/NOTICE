@@ -1,8 +1,18 @@
-Cracktrofy / Signal Loom
+Cracktrofy / themes: Tape Inlay (default) and Copper & Scroller
 
-Runtime, CSS geometry, and presentation templates are original work, MIT licensed.
-System fonts are used from the viewer's device; no font files are distributed.
-No logos, mascots, third-party icons, audio, images, or recordings are bundled.
+Runtime, CSS, SVG and canvas artwork, and presentation templates are original
+work, MIT licensed. Logotypes are drawn at runtime from the deck's own text.
+
+Bundled fonts (unmodified, SIL Open Font License 1.1; full text in fonts/):
+- Archivo Black: Copyright 2017 The Archivo Black Project Authors
+- Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc.
+  (Reserved Font Name; used unmodified under its original name)
+- JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors
+- Silkscreen: Copyright 2001 The Silkscreen Project Authors
+- VT323: Copyright 2011 The VT323 Project Authors
+
+No logos, mascots, Octicons, third-party icons, audio, photographs or recordings
+are bundled.
 Generated repository excerpts and curated content retain their source owners'
 rights; the template license does not relicense repository content.
 

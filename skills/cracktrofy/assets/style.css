@@ -1,68 +1,75 @@
-/* Structural layout and accessible controls; visual identity lives in theme.css. */
+/* Self-hosted SIL OFL 1.1 fonts, unmodified; licences in fonts/<family>.OFL.txt. Faces download only when a theme uses them. */
+@font-face { font-family: 'Archivo Black'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/archivo-black-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo Black'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/archivo-black-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/silkscreen-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/silkscreen-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Silkscreen'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/silkscreen-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Silkscreen'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/silkscreen-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'VT323'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/vt323-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'VT323'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/vt323-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Structural layout and accessible controls. Visual worlds live in themes/<name>.css, scoped by html[data-theme]. */
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
-button, input { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; color: var(--paper); background: transparent; border: 1px solid var(--line); padding: .7rem 1rem; border-radius: 3px; min-height: 44px; }
-button:hover { background: var(--panel); border-color: var(--acid); }
-button:disabled { opacity: .5; cursor: default; }
-a { color: var(--acid); }
-:focus-visible { outline: 3px solid var(--acid); outline-offset: 5px; }
-kbd { font: .75rem var(--font-mono); color: var(--muted); margin-left: .4rem; }
-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 3.5vw; }
-header { border-bottom: 1px solid var(--line); }
-.wordmark { font-size: 1.4rem; }
-.edition, .eyebrow { font: .75rem var(--font-mono); letter-spacing: .12em; color: var(--muted); }
-.edition { margin-left: auto; margin-right: 2rem; }
-main { flex: 1; display: grid; align-items: center; padding: 3vw 7vw; }
-article { width: 100%; max-width: 1600px; margin: auto; }
-.slide-heading { display: flex; align-items: center; gap: 1rem; }
-#ordinal { margin-left: auto; }
-.composition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); align-items: center; gap: 5vw; min-height: 52vh; }
-h1 { font-size: clamp(2.4rem, 5.2vw, 6rem); margin: 2rem 0 1.5rem; overflow-wrap: anywhere; max-width: 18ch; }
-#body { color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.55rem); line-height: 1.65; white-space: pre-line; max-width: 56ch; overflow-wrap: anywhere; }
-.signal { height: 290px; width: 100%; position: relative; display: grid; place-items: center; }
-.signal-mark { position: absolute; bottom: -1.6rem; }
-#evidence { border-top: 1px solid var(--line); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font: .7rem/1.6 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
-.stale { color: var(--acid); }
-footer { border-top: 1px solid var(--line); }
-#status { font: .8rem/1.6 var(--font-mono); color: var(--muted); }
-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
-#progress { height: 3px; display: flex; gap: 3px; }
-#progress span { height: 100%; flex: 1; background: var(--line); }
-#progress span.past { background: var(--acid); }
-dialog { color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2rem; width: min(760px, 92vw); max-height: 85svh; overflow: auto; }
-dialog::backdrop { background: #000b; }
+html, body { margin: 0; }
+body { min-height: 100svh; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+button[aria-disabled="true"] { opacity: .6; cursor: default; }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.frame { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.deck { display: flex; flex-direction: column; min-width: 0; min-height: 100svh; }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+main { flex: 1; display: grid; align-items: center; min-height: 0; }
+main:focus { outline: none; }
+main:focus-visible { outline-offset: -6px; }
+article { position: relative; width: 100%; margin: auto; display: grid; }
+article.enter { animation: arrive 320ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { article.enter { animation: none; } }
+#logo[hidden] { display: none; }
+#logo, #art { min-width: 0; }
+h1 { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+#body { white-space: pre-line; overflow-wrap: anywhere; margin: 0; }
+#body:empty { display: none; }
+#extensions { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+#extensions:empty { display: none; }
+#extensions dd { margin: 0; font-variant-numeric: tabular-nums; }
+#facts { display: flex; flex-wrap: wrap; margin: 0; font-variant-numeric: tabular-nums; }
+#facts span + span::before { content: "\00b7"; margin: 0 .7em; }
+#evidence { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; overflow-wrap: anywhere; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+footer nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-left: auto; }
+#rail { display: flex; }
+#rail .band { display: flex; }
+#scroller:empty { display: none; }
+dialog { width: min(760px, 92vw); max-height: 85svh; overflow: auto; }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-h2 { font-size: 1.8rem; margin: 0; }
-label { display: block; color: var(--muted); margin-bottom: .7rem; }
-input { width: 100%; background: var(--ink); color: var(--paper); border: 1px solid var(--muted); padding: .8rem; border-radius: 3px; }
+h2 { margin: 0; }
+label { display: block; margin-bottom: .7rem; }
+input { width: 100%; }
 #results { display: grid; gap: .5rem; }
 #results button { text-align: left; }
-#result-count { color: var(--muted); }
 #notes, dialog > p { line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
 .key-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; line-height: 1.5; }
-dd { margin: 0; color: var(--muted); }
-#extensions { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.5rem; font: .85rem/1.5 var(--font-mono); max-width: 30rem; }
-.skip { position: absolute; top: -100px; left: 1rem; background: var(--ink); padding: 1rem; z-index: 2; }
+.key-list dd { margin: 0; }
+.skip { position: absolute; top: -100px; left: 1rem; padding: 1rem; z-index: 5; }
 .skip:focus { top: 1rem; }
-#error { color: var(--acid); }
 @media (max-width: 760px) {
-  .edition { display: none; }
-  main { padding: 2rem 6vw; }
-  .composition { grid-template-columns: 1fr; gap: 0; min-height: 48vh; }
-  .signal { display: none; }
-  h1 { font-size: clamp(2.5rem, 10vw, 4.8rem); max-width: 20ch; }
-  footer { flex-wrap: wrap; padding: 1rem 6vw; }
-  #status { margin: 0; }
-  nav { width: 100%; }
-  nav button { flex: 1; padding: .65rem .5rem; }
-  nav kbd { display: none; }
+  .frame { grid-template-columns: minmax(0, 1fr); }
+  #rail { display: none !important; }
+  footer { flex-wrap: wrap; }
+  footer nav { width: 100%; }
+  footer nav button { flex: 1; padding: .65rem .5rem; }
+  footer nav kbd { display: none; }
   .key-list { grid-template-columns: 1fr; gap: .4rem; }
   .key-list dd { margin-bottom: .8rem; }
 }
 @media print {
-  header, footer, #progress, .signal { display: none; }
-  body { background: white; color: black; }
-  #body, #evidence, .eyebrow { color: black; }
+  #fx, #rail, header, footer, #scroller, #art { display: none !important; }
+  body { background: white !important; color: black !important; }
 }

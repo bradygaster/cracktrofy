@@ -1,0 +1,220 @@
+/* Tape Inlay: a printed cassette J-card. Original Cracktrofy theme; see DESIGN.md. */
+html[data-theme="tape"] {
+  --ground: #0e0d12;
+  --cream: #efe6d2;
+  --cream-dim: #b9b09d;
+  --card: #e4d9bf;
+  --card-ink: #0e0d12;
+  --stock: #cfc2a4;
+  --red: #e2412b;
+  --yellow: #f2c230;
+  --cyan: #39b6d8;
+  --dialog: #17151d;
+  background: var(--stock);
+  color: var(--cream);
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  accent-color: var(--yellow);
+  caret-color: var(--yellow);
+  scrollbar-color: var(--cream-dim) var(--ground);
+}
+html[data-theme="tape"] ::selection { background: var(--yellow); color: var(--card-ink); }
+html[data-theme="tape"] body {
+  background: var(--stock) url(grain.svg);
+  padding: 14px;
+}
+html[data-theme="tape"] #fx { display: none; }
+html[data-theme="tape"] .frame {
+  min-height: calc(100svh - 28px);
+  background: var(--ground);
+  border-radius: 22px 9px 18px 12px / 12px 18px 9px 22px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(14 13 18 / .6), inset 0 0 60px rgb(0 0 0 / .45);
+  isolation: isolate;
+}
+html[data-theme="tape"] .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(grain.svg);
+  opacity: .06;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+}
+html[data-theme="tape"] .deck { min-height: calc(100svh - 28px); padding: 1.6rem 2.6rem 1.4rem; }
+html[data-theme="tape"] :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* Spine rail: three loader stripes, then one tape card per band. */
+html[data-theme="tape"] #rail {
+  position: relative;
+  flex-direction: column;
+  gap: 1rem;
+  width: 172px;
+  padding: 1.6rem 1.1rem 1.6rem 92px;
+  border-right: 2px solid #26232c;
+  box-shadow: 1px 0 0 rgb(239 230 210 / .12);
+  overflow: hidden auto;
+}
+html[data-theme="tape"] #rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 72px;
+  background: linear-gradient(90deg, var(--red) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--cyan) 66.6%);
+  background-size: 100% 100%;
+}
+html[data-theme="tape"].band-change #rail::before { animation: tape-load 400ms steps(8); }
+@keyframes tape-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+html[data-theme="tape"] #rail .band {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: .6rem;
+  width: 62px;
+  min-height: 150px;
+  padding: .8rem 0;
+  border: 0;
+  border-radius: 8px 6px 9px 7px;
+  background: var(--card);
+  color: var(--card-ink);
+  writing-mode: vertical-rl;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-align: start;
+  transition: background-color 400ms steps(4);
+}
+html[data-theme="tape"] #rail .band-number { font-weight: 800; letter-spacing: .06em; }
+html[data-theme="tape"] #rail .band-name { font-family: 'Atkinson Hyperlegible', sans-serif; font-weight: 700; }
+html[data-theme="tape"] #rail .band[aria-current] { background: var(--yellow); box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--yellow); }
+html[data-theme="tape"] #rail .band:hover { background: #f4ecd8; }
+html[data-theme="tape"] #rail .band[aria-current]:hover { background: #f6cf52; }
+
+html[data-theme="tape"] header { min-height: 48px; }
+html[data-theme="tape"] .wordmark {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.15rem;
+  color: var(--cream-dim);
+  text-decoration: none;
+  letter-spacing: .01em;
+}
+html[data-theme="tape"] #counter {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.7rem;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="tape"] #counter::before { content: "LOAD "; }
+html[data-theme="tape"] header button,
+html[data-theme="tape"] footer button,
+html[data-theme="tape"] dialog button {
+  padding: .55rem 1rem;
+  border: 1px solid rgb(239 230 210 / .38);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cream);
+  font-weight: 700;
+}
+html[data-theme="tape"] header button:hover,
+html[data-theme="tape"] footer button:hover,
+html[data-theme="tape"] dialog button:hover { border-color: var(--cream); background: rgb(239 230 210 / .08); }
+html[data-theme="tape"] #next { background: var(--cream); color: var(--card-ink); border-color: var(--cream); }
+html[data-theme="tape"] #next:hover { background: var(--yellow); border-color: var(--yellow); }
+html[data-theme="tape"] kbd { font-family: 'JetBrains Mono', monospace; font-size: .82em; opacity: .8; }
+
+/* Slide composition. */
+html[data-theme="tape"] #slide { max-width: 1500px; padding: 1rem 0; gap: 1.6rem; align-content: center; min-height: 100%; }
+html[data-theme="tape"] .copy { position: relative; z-index: 1; display: grid; gap: 1.4rem; max-width: 72ch; }
+html[data-theme="tape"] h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.6vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  color: var(--cream);
+}
+html[data-theme="tape"] #body { font-size: clamp(1.15rem, 1.45vw, 1.65rem); line-height: 1.55; max-width: 66ch; color: var(--cream); }
+html[data-theme="tape"] #extensions {
+  gap: .3rem 2.5rem;
+  max-width: 34rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+}
+html[data-theme="tape"] #extensions dt { color: var(--cream-dim); }
+html[data-theme="tape"] #extensions dd { text-align: right; color: var(--cream); }
+html[data-theme="tape"] #billing {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: .55rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(239 230 210 / .18);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .98rem;
+  color: var(--cream-dim);
+  letter-spacing: .02em;
+}
+html[data-theme="tape"] #facts { color: var(--cream); }
+html[data-theme="tape"] #facts .credits { flex-basis: 100%; color: var(--cream-dim); }
+html[data-theme="tape"] #facts .credits::before { content: none; }
+html[data-theme="tape"] #evidence .stale { color: var(--card-ink); background: var(--yellow); padding: 0 .4em; }
+html[data-theme="tape"] #scroller { display: none; }
+html[data-theme="tape"] #error { color: var(--card-ink); background: var(--yellow); padding: .6rem 1rem; border-radius: 6px; }
+
+/* Opening: banded logotype, subtitle, horizon. */
+html[data-theme="tape"] #slide[data-opening] { justify-items: center; text-align: center; gap: .8rem; max-width: none; padding: 0; }
+html[data-theme="tape"] #slide[data-opening] .copy { justify-items: center; max-width: 60ch; }
+html[data-theme="tape"] #slide[data-opening] h1 {
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.3vw, 2.6rem);
+  letter-spacing: 0;
+}
+html[data-theme="tape"] #slide[data-opening] #body { font-size: clamp(1.05rem, 1.2vw, 1.3rem); color: var(--cream-dim); }
+html[data-theme="tape"] #slide[data-opening] #billing { justify-self: stretch; text-align: left; order: 9; }
+html[data-theme="tape"] #logo { width: min(1240px, 88%); line-height: 0; }
+html[data-theme="tape"] #logo svg { width: 100%; height: auto; display: block; overflow: visible; }
+html[data-theme="tape"] #art { display: none; }
+html[data-theme="tape"] #slide[data-opening] #art { display: block; justify-self: stretch; order: 5; height: min(28svh, 300px); overflow: hidden; }
+html[data-theme="tape"] #slide[data-opening] #art svg { height: 100%; overflow: visible; }
+html[data-theme="tape"] #slide[data-band-start] #art {
+  display: block;
+  position: absolute;
+  inset: auto -2.6rem 3.5rem auto;
+  width: 46%;
+  opacity: .9;
+  z-index: 0;
+}
+html[data-theme="tape"] #slide[data-band-start] .copy { max-width: min(72ch, 56%); }
+html[data-theme="tape"] #art svg { width: 100%; height: auto; display: block; }
+
+html[data-theme="tape"] dialog {
+  border: 2px solid var(--card);
+  border-radius: 12px;
+  background: var(--dialog);
+  color: var(--cream);
+  padding: 2rem;
+}
+html[data-theme="tape"] dialog::backdrop { background: rgb(14 13 18 / .78); }
+html[data-theme="tape"] h2 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 1.8rem; }
+html[data-theme="tape"] input { padding: .8rem 1rem; border: 2px solid var(--card); border-radius: 6px; background: var(--ground); }
+html[data-theme="tape"] #results button { width: 100%; }
+html[data-theme="tape"] .key-list dt { font-family: 'JetBrains Mono', monospace; color: var(--yellow); }
+html[data-theme="tape"] .skip { background: var(--yellow); color: var(--card-ink); font-weight: 700; border-radius: 6px; }
+html[data-theme="tape"] code { font-family: 'JetBrains Mono', monospace; color: var(--yellow); }
+
+@media (max-width: 760px) {
+  html[data-theme="tape"] body { padding: 6px; }
+  html[data-theme="tape"] .frame, html[data-theme="tape"] .deck { min-height: calc(100svh - 12px); }
+  html[data-theme="tape"] .frame { border-top: 10px solid; border-image: linear-gradient(90deg, var(--red) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--cyan) 66.6%) 1; }
+  html[data-theme="tape"] .deck { padding: 1rem; }
+  html[data-theme="tape"] #counter { font-size: 1.1rem; }
+  html[data-theme="tape"] .wordmark { display: none; }
+  html[data-theme="tape"] #slide[data-band-start] #art { display: none; }
+  html[data-theme="tape"] #slide[data-band-start] .copy { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="tape"].band-change #rail::before { animation: none; }
+  html[data-theme="tape"] #rail .band { transition: none; }
+}
